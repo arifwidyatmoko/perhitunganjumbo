@@ -2,244 +2,561 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
-  <title>Kalkulator Metode JUMBO</title>
+  <title>Perhitungan JUMBO – Potensi Minyak dari Log Gas</title>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+
   <style>
-    body {
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      margin: 0;
-      padding: 0;
-      background: #f4f6f9;
-      color: #222;
+    :root {
+      --primary: #1363df;
+      --primary-soft: #e3f2ff;
+      --bg: #f4f6fb;
+      --card: #ffffff;
+      --border: #dde3f0;
+      --text-main: #1f2933;
+      --text-muted: #6b7280;
+      --danger: #dc2626;
+      --warning: #f59e0b;
+      --success: #16a34a;
     }
-    .container {
-      max-width: 900px;
-      margin: 24px auto 40px;
-      padding: 24px;
-      background: #fff;
-      border-radius: 12px;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.06);
-    }
-    h1 {
-      margin-top: 0;
-      font-size: 24px;
-      letter-spacing: 0.03em;
-    }
-    h2 {
-      font-size: 18px;
-      margin-top: 24px;
-    }
-    .badge {
-      display: inline-block;
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      background: #e3f2fd;
-      color: #1565c0;
-      margin-left: 8px;
-    }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 16px;
-      margin-top: 16px;
-    }
-    .card {
-      border-radius: 10px;
-      padding: 16px 18px;
-      background: #fafbff;
-      border: 1px solid #dde3f0;
-    }
-    label {
-      font-size: 13px;
-      font-weight: 600;
-      display: block;
-      margin-bottom: 6px;
-    }
-    select, input[type="text"], textarea {
-      width: 100%;
-      padding: 8px 10px;
-      border-radius: 6px;
-      border: 1px solid #cbd2e1;
-      font-size: 13px;
+
+    * {
       box-sizing: border-box;
     }
-    textarea {
-      resize: vertical;
-      min-height: 60px;
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top left, #e0edff, #f4f6fb 50%);
+      color: var(--text-main);
     }
-    .helper {
-      font-size: 11px;
-      color: #666;
-      margin-top: 3px;
-    }
-    .buttons {
-      margin-top: 18px;
+
+    .page {
+      min-height: 100vh;
       display: flex;
+      flex-direction: column;
+    }
+
+    /* NAVBAR */
+    .navbar {
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .nav-inner {
+      width: 100%;
+      max-width: 1080px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
       gap: 10px;
-      flex-wrap: wrap;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      font-size: 14px;
+      color: var(--primary);
     }
-    button {
-      border-radius: 999px;
-      padding: 8px 16px;
-      font-size: 13px;
-      border: none;
-      cursor: pointer;
+
+    .brand-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #1363df, #47b5ff);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 16px;
+      font-weight: 800;
     }
-    .btn-primary {
-      background: #1565c0;
-      color: #fff;
+
+    .nav-tagline {
+      font-size: 11px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
     }
-    .btn-secondary {
-      background: #e0e0e0;
-      color: #333;
+
+    /* MAIN CONTENT */
+    .main {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      padding: 0 20px 32px;
     }
-    .results {
-      margin-top: 24px;
-      padding: 16px 18px;
-      border-radius: 10px;
-      background: #f5f7fb;
-      border: 1px solid #dde3f0;
+
+    .main-inner {
+      width: 100%;
+      max-width: 1080px;
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 16px;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      gap: 24px;
       align-items: stretch;
     }
-    .score-box {
-      text-align: center;
-      padding: 10px 12px;
-      border-radius: 10px;
-      background: #ffffff;
-      border: 1px solid #cfd8dc;
+
+    @media (max-width: 900px) {
+      .main-inner {
+        grid-template-columns: minmax(0, 1fr);
+      }
     }
+
+    /* HERO / INFO */
+    .hero {
+      padding-top: 16px;
+    }
+
+    .hero-title {
+      font-size: clamp(26px, 4vw, 32px);
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .hero-highlight {
+      color: var(--primary);
+    }
+
+    .hero-subtitle {
+      font-size: 14px;
+      color: var(--text-muted);
+      max-width: 520px;
+      line-height: 1.6;
+    }
+
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 16px 0 18px;
+    }
+
+    .pill {
+      font-size: 11px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: #eef2ff;
+      color: #3730a3;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      border: 1px solid #d4ddff;
+    }
+
+    .pill-outline {
+      background: transparent;
+      color: var(--text-muted);
+      border: 1px dashed #cbd5f5;
+    }
+
+    .hero-points {
+      margin-top: 8px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.8);
+      border: 1px solid var(--border);
+      font-size: 13px;
+    }
+
+    .hero-points ul {
+      padding-left: 18px;
+      margin: 6px 0 0;
+    }
+
+    .hero-points li {
+      margin-bottom: 2px;
+    }
+
+    /* CALC CARD */
+    .card {
+      background: var(--card);
+      border-radius: 18px;
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.12);
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      padding: 18px 18px 20px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at top right, rgba(19, 99, 223, 0.12), transparent 50%);
+      pointer-events: none;
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 8px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .card-title {
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    .card-subtitle {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .chip-small {
+      font-size: 11px;
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: #ecfdf5;
+      color: #15803d;
+      border: 1px solid #bbf7d0;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .form-row {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin-top: 10px;
+      position: relative;
+      z-index: 1;
+    }
+
+    label {
+      font-size: 12px;
+      font-weight: 600;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    label span.hint {
+      font-weight: 400;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    select,
+    input[type="text"],
+    textarea {
+      width: 100%;
+      padding: 7px 9px;
+      border-radius: 9px;
+      border: 1px solid #cbd2e7;
+      font-size: 13px;
+      outline: none;
+      background: #f9fafb;
+    }
+
+    select:focus,
+    input[type="text"]:focus,
+    textarea:focus {
+      border-color: var(--primary);
+      background: #ffffff;
+      box-shadow: 0 0 0 1px rgba(19, 99, 223, 0.15);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 58px;
+    }
+
+    .divider {
+      margin: 14px 0 10px;
+      border-top: 1px dashed #d1d5db;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    button {
+      border-radius: 999px;
+      border: none;
+      padding: 8px 14px;
+      font-size: 13px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #1363df, #47b5ff);
+      color: #ffffff;
+      box-shadow: 0 10px 25px rgba(37, 99, 235, 0.35);
+    }
+
+    .btn-secondary {
+      background: #e5e7eb;
+      color: #374151;
+    }
+
+    .btn-primary:active,
+    .btn-secondary:active {
+      transform: translateY(1px);
+      box-shadow: none;
+    }
+
+    .results {
+      margin-top: 12px;
+      display: grid;
+      grid-template-columns: 1.1fr 1.2fr;
+      gap: 10px;
+      position: relative;
+      z-index: 1;
+    }
+
+    @media (max-width: 600px) {
+      .results {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .score-box {
+      border-radius: 12px;
+      padding: 10px 12px;
+      background: rgba(248, 250, 252, 0.9);
+      border: 1px solid #e2e8f0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .score-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--text-muted);
+    }
+
     .score-value {
-      font-size: 28px;
+      font-size: 26px;
       font-weight: 700;
     }
+
+    .score-formula {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .category-text {
+      font-size: 13px;
+      font-weight: 600;
+    }
+
     .chip {
-      display: inline-block;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       margin-top: 4px;
-      padding: 4px 10px;
+      padding: 4px 9px;
       border-radius: 999px;
       font-size: 11px;
       font-weight: 600;
     }
+
     .chip-low {
-      background: #ffebee;
-      color: #c62828;
+      background: #fef2f2;
+      color: var(--danger);
+      border: 1px solid #fecaca;
     }
+
     .chip-mid {
-      background: #fff8e1;
-      color: #f9a825;
+      background: #fffbeb;
+      color: var(--warning);
+      border: 1px solid #fde68a;
     }
+
     .chip-high {
-      background: #e8f5e9;
-      color: #2e7d32;
+      background: #ecfdf3;
+      color: var(--success);
+      border: 1px solid #bbf7d0;
     }
+
     .summary {
-      font-size: 13px;
+      font-size: 12px;
       line-height: 1.5;
+      color: #4b5563;
     }
-    .weights {
-      font-size: 11px;
-      color: #555;
-      margin-top: 4px;
-    }
+
     .footer-note {
-      margin-top: 12px;
+      margin-top: 6px;
       font-size: 11px;
-      color: #777;
+      color: #9ca3af;
+    }
+
+    .hero-footer {
+      margin-top: 18px;
+      font-size: 11px;
+      color: #9ca3af;
+    }
+
+    .hero-footer span {
+      font-weight: 600;
+      color: var(--primary);
     }
   </style>
 </head>
+
 <body>
-  <div class="container">
-    <h1>
-      Metode JUMBO – Kalkulator Skor Potensi Minyak
-      <span class="badge">Mudlog · CFA · Korelasi</span>
-    </h1>
-    <p style="font-size:13px; max-width:780px;">
-      A = Mudlog (20%) · B = CFA (30%) · C = Korelasi Geologi (50%). 
-      Skor total digunakan untuk mengklasifikasikan potensi minyak dari respon log gas:
-      &lt; 3.0 (rendah), 3.0–3.2 (moderat / 50:50 oil–gas), &gt; 3.2 (tinggi).
-    </p>
-
-    <h2>Input Evaluasi</h2>
-
-    <div class="grid">
-      <div class="card">
-        <label for="wellName">Nama Sumur / Interval</label>
-        <input id="wellName" type="text" placeholder="Contoh: UMHK-123 – Sand D-10" />
-        <div class="helper">Opsional, untuk memudahkan identifikasi dalam laporan.</div>
-      </div>
-
-      <div class="card">
-        <label for="mudlogScore">A. Mudlog (20%)</label>
-        <select id="mudlogScore">
-          <option value="">-- Pilih kondisi mudlog --</option>
-          <option value="4">4 – Mudlog, OS jelas (strong oil show)</option>
-          <option value="3">3 – Mudlog, gas peak NOS</option>
-          <option value="2">2 – Mudlog, gas peak lemah / tidak konsisten</option>
-          <option value="1">1 – No mudlog / tidak ada indikasi signifikan</option>
-        </select>
-        <div class="helper">Parameter A – kualitas indikasi fluida dari mudlog.</div>
-      </div>
-
-      <div class="card">
-        <label for="cfaScore">B. CFA (30%)</label>
-        <select id="cfaScore">
-          <option value="">-- Pilih pola CFA --</option>
-          <option value="5">5 – C6+ muncul jelas, wetness tinggi (oil-like)</option>
-          <option value="3">3 – No CFA / data terbatas</option>
-          <option value="1">1 – C1–C5 dominan gas, tanpa C6+ (gas-like)</option>
-        </select>
-        <div class="helper">Parameter B – indikator tipe fluida dari komposisi gas (C1–C6+).</div>
-      </div>
-
-      <div class="card">
-        <label for="corrScore">C. Korelasi Geologi (50%)</label>
-        <select id="corrScore">
-          <option value="">-- Pilih hasil korelasi --</option>
-          <option value="5">5 – Updip tank proven oil</option>
-          <option value="3">3 – Non-proven oil/gas tank / tidak ada korelasi kuat</option>
-          <option value="1">1 – Downdip tank gas / updip tank water</option>
-        </select>
-        <div class="helper">Parameter C – posisi struktural terhadap zona proven oil/gas.</div>
-      </div>
-
-      <div class="card">
-        <label for="notes">Catatan Teknis (opsional)</label>
-        <textarea id="notes" placeholder="Contoh: CFA run 2019, pola wet gas dengan C6+ kecil; struktur 5 ft di bawah oil leg UMHK-101."></textarea>
-      </div>
-    </div>
-
-    <div class="buttons">
-      <button class="btn-primary" onclick="hitungSkor()">Hitung Skor JUMBO</button>
-      <button class="btn-secondary" onclick="resetForm()">Reset</button>
-    </div>
-
-    <div id="resultSection" class="results" style="display:none;">
-      <div class="score-box">
-        <div style="font-size:12px; text-transform:uppercase; letter-spacing:0.08em;">Skor Total JUMBO</div>
-        <div id="scoreValue" class="score-value">0.0</div>
-        <div class="weights">Formula: (A×0.2) + (B×0.3) + (C×0.5)</div>
-      </div>
-      <div class="score-box">
-        <div style="font-size:12px; text-transform:uppercase; letter-spacing:0.08em;">Kategori Potensi Minyak</div>
-        <div id="categoryLabel" style="margin-top:6px; font-weight:600;"></div>
-        <div id="categoryChip" class="chip" style="margin-top:10px;"></div>
-      </div>
-      <div class="summary">
-        <strong>Ringkasan Interpretasi</strong>
-        <p id="summaryText" style="margin-top:6px; font-size:13px;"></p>
-        <div class="footer-note">
-          Catatan: hasil ini merupakan screening awal berbasis Metode JUMBO dan tetap memerlukan
-          konfirmasi melalui studi subsurface yang lebih rinci dan/atau realisasi operasi (WO/tes produksi).
+  <div class="page">
+    <!-- NAVBAR -->
+    <header class="navbar">
+      <div class="nav-inner">
+        <div>
+          <div class="brand">
+            <div class="brand-icon">J</div>
+            <span>JUMBO Method</span>
+          </div>
+          <div class="nav-tagline">Perhitungan potensi minyak dari log gas</div>
         </div>
       </div>
-    </div>
+    </header>
+
+    <!-- MAIN -->
+    <main class="main">
+      <div class="main-inner">
+        <!-- LEFT: HERO / INFO -->
+        <section class="hero">
+          <h1 class="hero-title">
+            Perhitungan <span class="hero-highlight">Potensi Minyak</span><br />
+            berbasis Metode JUMBO
+          </h1>
+          <p class="hero-subtitle">
+            Alat bantu cepat untuk mengevaluasi potensi minyak dari kombinasi mudlog, Composition Fluid Analysis (CFA),
+            dan korelasi geologi sebagai dasar screening kandidat workover.
+          </p>
+
+          <div class="hero-badges">
+            <span class="pill">Multi-Parameter · A–B–C</span>
+            <span class="pill pill-outline">Skor &gt; 3.2 → Potensi Tinggi</span>
+          </div>
+
+          <div class="hero-points">
+            <strong>Cara pakai singkat:</strong>
+            <ul>
+              <li>Isi skor Mudlog (A), CFA (B), dan Korelasi Geologi (C).</li>
+              <li>Klik <b>Hitung Skor</b> untuk mendapatkan skor total dan kategori potensi minyak.</li>
+              <li>Gunakan hasil ini sebagai screening awal sebelum studi subsurface lanjutan.</li>
+            </ul>
+          </div>
+
+          <div class="hero-footer">
+            Powered by <span>Metode JUMBO</span> · internal subsurface screening tool (non-standalone decision basis).
+          </div>
+        </section>
+
+        <!-- RIGHT: CALC CARD -->
+        <section class="card" aria-label="Kalkulator Metode JUMBO">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Kalkulator Metode JUMBO</div>
+              <div class="card-subtitle">
+                A = Mudlog (20%) · B = CFA (30%) · C = Korelasi (50%)
+              </div>
+            </div>
+            <div class="chip-small">Screening Tool</div>
+          </div>
+
+          <div class="form-row">
+            <label for="wellName">
+              Nama sumur / interval
+              <span class="hint">opsional</span>
+            </label>
+            <input id="wellName" type="text" placeholder="Contoh: UMHK-123 – Sand D-10" />
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="form-row">
+            <label for="mudlogScore">
+              A. Mudlog <span class="hint">20% · kualitas gas show</span>
+            </label>
+            <select id="mudlogScore">
+              <option value="">Pilih kondisi mudlog…</option>
+              <option value="4">4 – OS kuat (strong oil show)</option>
+              <option value="3">3 – NOS / gas peak jelas</option>
+              <option value="2">2 – gas peak lemah / tidak konsisten</option>
+              <option value="1">1 – tidak ada indikasi signifikan</option>
+            </select>
+          </div>
+
+          <div class="form-row">
+            <label for="cfaScore">
+              B. CFA <span class="hint">30% · pola komposisi fluida</span>
+            </label>
+            <select id="cfaScore">
+              <option value="">Pilih pola CFA…</option>
+              <option value="5">5 – C6+ jelas, wetness tinggi (oil-like)</option>
+              <option value="3">3 – No CFA / data terbatas</option>
+              <option value="1">1 – gas-like (C1–C5 dominan, tanpa C6+)</option>
+            </select>
+          </div>
+
+          <div class="form-row">
+            <label for="corrScore">
+              C. Korelasi Geologi <span class="hint">50% · posisi terhadap proven zone</span>
+            </label>
+            <select id="corrScore">
+              <option value="">Pilih hasil korelasi…</option>
+              <option value="5">5 – Updip tank proven oil</option>
+              <option value="3">3 – non-proven tank / ambiguous</option>
+              <option value="1">1 – downdip gas / updip water</option>
+            </select>
+          </div>
+
+          <div class="form-row">
+            <label for="notes">
+              Catatan teknis <span class="hint">opsional</span>
+            </label>
+            <textarea id="notes" placeholder="Contoh: CFA run 2019, pola wet gas dengan C6+ kecil; struktur 5 ft di bawah oil leg UMHK-101."></textarea>
+          </div>
+
+          <div class="buttons">
+            <button type="button" class="btn-primary" onclick="hitungSkor()">
+              🔍 Hitung Skor JUMBO
+            </button>
+            <button type="button" class="btn-secondary" onclick="resetForm()">
+              Reset
+            </button>
+          </div>
+
+          <div id="resultSection" class="results" style="display:none;">
+            <div class="score-box">
+              <div class="score-label">Skor Total JUMBO</div>
+              <div id="scoreValue" class="score-value">0.00</div>
+              <div class="score-formula">Formula: (A×0.20) + (B×0.30) + (C×0.50)</div>
+            </div>
+            <div class="score-box">
+              <div class="score-label">Kategori Potensi Minyak</div>
+              <div id="categoryLabel" class="category-text"></div>
+              <div id="categoryChip" class="chip" style="margin-top:6px;"></div>
+            </div>
+            <div class="summary">
+              <strong>Ringkasan interpretasi</strong>
+              <p id="summaryText" style="margin-top:4px;"></p>
+              <div class="footer-note">
+                Hasil ini digunakan sebagai screening awal dan perlu dikonfirmasi melalui studi subsurface lanjutan
+                dan/atau realisasi operasi (WO / tes produksi).
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
   </div>
 
   <script>
@@ -254,35 +571,35 @@
       }
 
       const score = a * 0.2 + b * 0.3 + c * 0.5;
-      const scoreRounded = Math.round(score * 100) / 100;
+      const s = Math.round(score * 100) / 100;
 
       let category = '';
       let chipText = '';
       let chipClass = '';
       let summary = '';
 
-      if (score < 3.0) {
-        category = 'Potensi Minyak Rendah';
+      if (s < 3.0) {
+        category = 'Potensi minyak rendah';
         chipText = '< 3.0';
         chipClass = 'chip chip-low';
         summary =
-          'Zona ini dikategorikan memiliki potensi minyak rendah. Secara umum tidak direkomendasikan sebagai kandidat utama workover, kecuali terdapat pertimbangan lain (operasional/strategis).';
-      } else if (score >= 3.0 && score <= 3.2) {
-        category = 'Potensi Minyak Moderat (±50:50 Oil/Gas)';
+          'Zona ini dikategorikan memiliki potensi minyak rendah. Umumnya tidak menjadi prioritas utama kandidat workover kecuali ada pertimbangan lain (operasional/strategis).';
+      } else if (s >= 3.0 && s <= 3.2) {
+        category = 'Potensi minyak moderat (±50:50 oil–gas)';
         chipText = '3.0 – 3.2';
         chipClass = 'chip chip-mid';
         summary =
-          'Zona ini memiliki potensi minyak moderat dengan probabilitas kira-kira seimbang antara oil dan gas. Disarankan dilakukan kajian lanjutan (studi detail/log tambahan) sebelum keputusan final workover.';
+          'Zona ini memiliki potensi minyak moderat dengan probabilitas seimbang antara oil dan gas. Disarankan dilakukan kajian subsurface lanjutan sebelum keputusan final workover.';
       } else {
-        category = 'Potensi Minyak Tinggi';
+        category = 'Potensi minyak tinggi';
         chipText = '> 3.2';
         chipClass = 'chip chip-high';
         summary =
-          'Zona ini memiliki potensi minyak tinggi dan layak diprioritaskan sebagai kandidat workover, dengan tetap mempertimbangkan aspek keekonomian dan risiko operasional.';
+          'Zona ini memiliki potensi minyak tinggi dan layak diprioritaskan sebagai kandidat workover, dengan tetap mempertimbangkan keekonomian dan risiko operasional.';
       }
 
       document.getElementById('resultSection').style.display = 'grid';
-      document.getElementById('scoreValue').textContent = scoreRounded.toFixed(2);
+      document.getElementById('scoreValue').textContent = s.toFixed(2);
       document.getElementById('categoryLabel').textContent = category;
 
       const chip = document.getElementById('categoryChip');
