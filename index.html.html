@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <title>Kalkulator Metode JUMBO</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #f4f6f9;
+      color: #222;
+    }
+    .container {
+      max-width: 900px;
+      margin: 24px auto 40px;
+      padding: 24px;
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.06);
+    }
+    h1 {
+      margin-top: 0;
+      font-size: 24px;
+      letter-spacing: 0.03em;
+    }
+    h2 {
+      font-size: 18px;
+      margin-top: 24px;
+    }
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      background: #e3f2fd;
+      color: #1565c0;
+      margin-left: 8px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-top: 16px;
+    }
+    .card {
+      border-radius: 10px;
+      padding: 16px 18px;
+      background: #fafbff;
+      border: 1px solid #dde3f0;
+    }
+    label {
+      font-size: 13px;
+      font-weight: 600;
+      display: block;
+      margin-bottom: 6px;
+    }
+    select, input[type="text"], textarea {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 6px;
+      border: 1px solid #cbd2e1;
+      font-size: 13px;
+      box-sizing: border-box;
+    }
+    textarea {
+      resize: vertical;
+      min-height: 60px;
+    }
+    .helper {
+      font-size: 11px;
+      color: #666;
+      margin-top: 3px;
+    }
+    .buttons {
+      margin-top: 18px;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    button {
+      border-radius: 999px;
+      padding: 8px 16px;
+      font-size: 13px;
+      border: none;
+      cursor: pointer;
+    }
+    .btn-primary {
+      background: #1565c0;
+      color: #fff;
+    }
+    .btn-secondary {
+      background: #e0e0e0;
+      color: #333;
+    }
+    .results {
+      margin-top: 24px;
+      padding: 16px 18px;
+      border-radius: 10px;
+      background: #f5f7fb;
+      border: 1px solid #dde3f0;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      align-items: stretch;
+    }
+    .score-box {
+      text-align: center;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: #ffffff;
+      border: 1px solid #cfd8dc;
+    }
+    .score-value {
+      font-size: 28px;
+      font-weight: 700;
+    }
+    .chip {
+      display: inline-block;
+      margin-top: 4px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+    .chip-low {
+      background: #ffebee;
+      color: #c62828;
+    }
+    .chip-mid {
+      background: #fff8e1;
+      color: #f9a825;
+    }
+    .chip-high {
+      background: #e8f5e9;
+      color: #2e7d32;
+    }
+    .summary {
+      font-size: 13px;
+      line-height: 1.5;
+    }
+    .weights {
+      font-size: 11px;
+      color: #555;
+      margin-top: 4px;
+    }
+    .footer-note {
+      margin-top: 12px;
+      font-size: 11px;
+      color: #777;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>
+      Metode JUMBO – Kalkulator Skor Potensi Minyak
+      <span class="badge">Mudlog · CFA · Korelasi</span>
+    </h1>
+    <p style="font-size:13px; max-width:780px;">
+      A = Mudlog (20%) · B = CFA (30%) · C = Korelasi Geologi (50%). 
+      Skor total digunakan untuk mengklasifikasikan potensi minyak dari respon log gas:
+      &lt; 3.0 (rendah), 3.0–3.2 (moderat / 50:50 oil–gas), &gt; 3.2 (tinggi).
+    </p>
+
+    <h2>Input Evaluasi</h2>
+
+    <div class="grid">
+      <div class="card">
+        <label for="wellName">Nama Sumur / Interval</label>
+        <input id="wellName" type="text" placeholder="Contoh: UMHK-123 – Sand D-10" />
+        <div class="helper">Opsional, untuk memudahkan identifikasi dalam laporan.</div>
+      </div>
+
+      <div class="card">
+        <label for="mudlogScore">A. Mudlog (20%)</label>
+        <select id="mudlogScore">
+          <option value="">-- Pilih kondisi mudlog --</option>
+          <option value="4">4 – Mudlog, OS jelas (strong oil show)</option>
+          <option value="3">3 – Mudlog, gas peak NOS</option>
+          <option value="2">2 – Mudlog, gas peak lemah / tidak konsisten</option>
+          <option value="1">1 – No mudlog / tidak ada indikasi signifikan</option>
+        </select>
+        <div class="helper">Parameter A – kualitas indikasi fluida dari mudlog.</div>
+      </div>
+
+      <div class="card">
+        <label for="cfaScore">B. CFA (30%)</label>
+        <select id="cfaScore">
+          <option value="">-- Pilih pola CFA --</option>
+          <option value="5">5 – C6+ muncul jelas, wetness tinggi (oil-like)</option>
+          <option value="3">3 – No CFA / data terbatas</option>
+          <option value="1">1 – C1–C5 dominan gas, tanpa C6+ (gas-like)</option>
+        </select>
+        <div class="helper">Parameter B – indikator tipe fluida dari komposisi gas (C1–C6+).</div>
+      </div>
+
+      <div class="card">
+        <label for="corrScore">C. Korelasi Geologi (50%)</label>
+        <select id="corrScore">
+          <option value="">-- Pilih hasil korelasi --</option>
+          <option value="5">5 – Updip tank proven oil</option>
+          <option value="3">3 – Non-proven oil/gas tank / tidak ada korelasi kuat</option>
+          <option value="1">1 – Downdip tank gas / updip tank water</option>
+        </select>
+        <div class="helper">Parameter C – posisi struktural terhadap zona proven oil/gas.</div>
+      </div>
+
+      <div class="card">
+        <label for="notes">Catatan Teknis (opsional)</label>
+        <textarea id="notes" placeholder="Contoh: CFA run 2019, pola wet gas dengan C6+ kecil; struktur 5 ft di bawah oil leg UMHK-101."></textarea>
+      </div>
+    </div>
+
+    <div class="buttons">
+      <button class="btn-primary" onclick="hitungSkor()">Hitung Skor JUMBO</button>
+      <button class="btn-secondary" onclick="resetForm()">Reset</button>
+    </div>
+
+    <div id="resultSection" class="results" style="display:none;">
+      <div class="score-box">
+        <div style="font-size:12px; text-transform:uppercase; letter-spacing:0.08em;">Skor Total JUMBO</div>
+        <div id="scoreValue" class="score-value">0.0</div>
+        <div class="weights">Formula: (A×0.2) + (B×0.3) + (C×0.5)</div>
+      </div>
+      <div class="score-box">
+        <div style="font-size:12px; text-transform:uppercase; letter-spacing:0.08em;">Kategori Potensi Minyak</div>
+        <div id="categoryLabel" style="margin-top:6px; font-weight:600;"></div>
+        <div id="categoryChip" class="chip" style="margin-top:10px;"></div>
+      </div>
+      <div class="summary">
+        <strong>Ringkasan Interpretasi</strong>
+        <p id="summaryText" style="margin-top:6px; font-size:13px;"></p>
+        <div class="footer-note">
+          Catatan: hasil ini merupakan screening awal berbasis Metode JUMBO dan tetap memerlukan
+          konfirmasi melalui studi subsurface yang lebih rinci dan/atau realisasi operasi (WO/tes produksi).
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function hitungSkor() {
+      const a = parseFloat(document.getElementById('mudlogScore').value);
+      const b = parseFloat(document.getElementById('cfaScore').value);
+      const c = parseFloat(document.getElementById('corrScore').value);
+
+      if (isNaN(a) || isNaN(b) || isNaN(c)) {
+        alert('Mohon isi semua parameter A, B, dan C terlebih dahulu.');
+        return;
+      }
+
+      const score = a * 0.2 + b * 0.3 + c * 0.5;
+      const scoreRounded = Math.round(score * 100) / 100;
+
+      let category = '';
+      let chipText = '';
+      let chipClass = '';
+      let summary = '';
+
+      if (score < 3.0) {
+        category = 'Potensi Minyak Rendah';
+        chipText = '< 3.0';
+        chipClass = 'chip chip-low';
+        summary =
+          'Zona ini dikategorikan memiliki potensi minyak rendah. Secara umum tidak direkomendasikan sebagai kandidat utama workover, kecuali terdapat pertimbangan lain (operasional/strategis).';
+      } else if (score >= 3.0 && score <= 3.2) {
+        category = 'Potensi Minyak Moderat (±50:50 Oil/Gas)';
+        chipText = '3.0 – 3.2';
+        chipClass = 'chip chip-mid';
+        summary =
+          'Zona ini memiliki potensi minyak moderat dengan probabilitas kira-kira seimbang antara oil dan gas. Disarankan dilakukan kajian lanjutan (studi detail/log tambahan) sebelum keputusan final workover.';
+      } else {
+        category = 'Potensi Minyak Tinggi';
+        chipText = '> 3.2';
+        chipClass = 'chip chip-high';
+        summary =
+          'Zona ini memiliki potensi minyak tinggi dan layak diprioritaskan sebagai kandidat workover, dengan tetap mempertimbangkan aspek keekonomian dan risiko operasional.';
+      }
+
+      document.getElementById('resultSection').style.display = 'grid';
+      document.getElementById('scoreValue').textContent = scoreRounded.toFixed(2);
+      document.getElementById('categoryLabel').textContent = category;
+
+      const chip = document.getElementById('categoryChip');
+      chip.className = chipClass;
+      chip.textContent = chipText;
+
+      document.getElementById('summaryText').textContent = summary;
+    }
+
+    function resetForm() {
+      document.getElementById('mudlogScore').value = '';
+      document.getElementById('cfaScore').value = '';
+      document.getElementById('corrScore').value = '';
+      document.getElementById('wellName').value = '';
+      document.getElementById('notes').value = '';
+      document.getElementById('resultSection').style.display = 'none';
+    }
+  </script>
+</body>
+</html>
